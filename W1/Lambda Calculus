@@ -19,3 +19,25 @@ actual arg -> λy.y
 [λy.y/x] (x x) -> 
 (λy.y) (λy.y) -> ???
 
+given no parenthesis -> assume parenthesis at the right-most expression possible
+
+(λχ.λγ.χ γ) (y w)
+γ -> lamda bound variable
+y -> free variable
+
+(λχ.λγ.χ γ) (y w) ->
+[(y w) / χ] λγ.χ γ
+λγ.(y w) γ
+
+free variable checking:
+
+fv -> meta-function, takes lamda term, identifies all free variables,
+
+fv(x) = {x}
+fv(λx.t) = fv(t) - {x}
+fv(t1 t2) = fv(t1) U fv(t2)
+
+e.g.: 
+
+fv(λx.x) = fv(x) - {x} = {}
+
