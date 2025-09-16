@@ -1,0 +1,21 @@
+Lambda Calculus Syntax:
+
+t ::= x | λx.t | t t
+
+x -> variable
+λx.t -> function abstraction
+t t -> function application (t -> function expression, t -> actual argument)
+
+e.g.:
+
+1. x
+2. λx.x
+3. (λx.x) y *(t1, t2)*
+
+formal arg -> x
+actual arg -> λy.y
+(λx.x x) (λy.y)
+(λx.[x x]) (λy,y) ->
+[λy.y/x] (x x) -> 
+(λy.y) (λy.y) -> ???
+
