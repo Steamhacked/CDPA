@@ -41,3 +41,41 @@ e.g.:
 
 fv(λx.x) = fv(x) - {x} = {}
 
+Non-Determinism:
+
+(λx.(λy.y) x) z
+
+(λx.(λy.y) x) z
+(λx.x) z OR (λy.y) z
+z
+
+Evaluation Strategies:
+
+sub term (λx.t') -> redex
+Evaluation strategy defines order of redex reduction
+
+Applicative Order Reduction (AOR) -> Inner most, left-most
+Normal Order Reduction (NOR) -> Outermost, left-most
+
+If the program is terminating NOR and AOR produce the same result
+
+Let-binding:
+
+let x = λy.y
+in x (λz.z)
+
+t ::= x | λx.t | t t| let x = t in t
+let x = t1 in t2 -> [t1/x] t2
+
+Conditional Expression:
+
+t ::= x | λx.t | t t| let x = t in t | if t then t else t | t op t
+op ::= + | - | * | / | ==
+c ::= 0 | 1| ... | true | false
+
+Recursion:
+
+t ::= ... | μf.t
+
+μf.t -> [(μf.t)/f]t  (unfold, applied when necessarY)
+
