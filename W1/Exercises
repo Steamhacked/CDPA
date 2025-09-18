@@ -1,0 +1,9 @@
+
+λx.x y (put parenthesis in right-most)
+λx.(x y)
+fv(λx.(x y))
+fv(x y) - {x}
+({x} U {y}) - {x}
+{x,y} - {x}
+{y}
+
