@@ -1,0 +1,6 @@
+scalac - compiler
+scalac HelloWorld.scala -> generates HelloWorld.class
+scala - executor
+scala HelloWorld.class
+
+
